@@ -46,11 +46,29 @@ Settings are read from `cache/deploy.json` (git-ignored):
 { "protocol": "sftp", "host": "ftp.clusterXXX.hosting.ovh.net", "user": "LOGIN", "dir": "learning" }
 ```
 
-`dir` is the site's folder, relative to the FTP home directory. With SFTP, ssh
-asks the FTP password in the terminal (an SSH key works too). `--protocol ftp`
-uses FTP with TLS through curl, for hosts that support it (OVH does not); the
-password is then asked, or read from `LEARNING_FTP_PASSWORD`, and never stored.
+`dir` is the site's folder, relative to the FTP home directory. The FTP
+password comes from `~/.netrc` when it has one (see below); otherwise, with SFTP,
+ssh asks it in the terminal (an SSH key works too). `--protocol ftp` uses FTP with
+TLS through curl, for hosts that support it (OVH does not); the password is then
+read from `~/.netrc`, or `LEARNING_FTP_PASSWORD`, or asked.
 Every option can also be given on the command line: `--host`, `--user`, `--dir`.
+
+**No password to type.** Put the FTP login in `~/.netrc`, readable by you only
+(`chmod 600 ~/.netrc`; a file others can read is refused), as in the other
+projects deployed to the same hosting:
+
+```
+machine ftp.clusterXXX.hosting.ovh.net login LOGIN password PASSWORD
+```
+
+`npm run deploy` then takes the password from it. For SFTP, ssh asks
+`scripts/netrc-askpass.ts`, which reads the file and answers only a password
+prompt, never a question about an unknown host key; the password is never on a
+command line, in the environment or in a log. The entry of the host of
+`cache/deploy.json` is used, or else the entry with the same login, since OVH
+serves one server under two names (`ftp.cluster015.ovh.net` and
+`ftp.cluster015.hosting.ovh.net`), or else a `default` entry; one try only, so that
+a wrong password is not sent three times.
 
 What is uploaded, and only that: the files of `out/`, that is the static export,
 `api/index.php`, `api/lib.php`, `api/.htaccess`, `api/config.example.php`,

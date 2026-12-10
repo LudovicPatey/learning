@@ -13,14 +13,18 @@
 //
 // Settings are read from cache/deploy.json (git-ignored), e.g.
 //   { "protocol": "sftp", "host": "ftp.clusterXXX.hosting.ovh.net", "user": "LOGIN", "dir": "learning" }
-// sftp: OpenSSH sftp (OVH web hosting accepts it with the FTP password, which ssh
-//       asks in the terminal; an SSH key works too). The default.
-// ftp:  FTP with TLS through curl, for hosts that support it (OVH does not); the
-//       password is asked (or LEARNING_FTP_PASSWORD), never stored.
+// sftp: OpenSSH sftp (OVH web hosting accepts it with the FTP password; an SSH key
+//       works too). The default.
+// ftp:  FTP with TLS through curl, for hosts that support it (OVH does not).
+// The password comes from ~/.netrc (mode 600) when it has an entry for the host, or
+// for the same login, or a default one (src/lib/netrc.ts); else, with sftp, ssh asks
+// it in the terminal, and with ftp it is read from LEARNING_FTP_PASSWORD or asked.
+// It is never stored by this script.
 // The hashes of the uploaded files are kept in cache/deploy-manifest.json.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { askpassSettings, netrcEntry, readNetrc } from "../src/lib/netrc.ts";
 import { buildFingerprint, buildIsCurrent, changedFiles, curlConfig, deployFiles, sftpBatch, updatedManifest, type Manifest } from "../src/lib/deploy.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -101,8 +105,18 @@ if (dry || todo.length === 0) {
 }
 
 // ---- upload --------------------------------------------------------------------
+// the password of ~/.netrc, when it has one for this host or this login: nothing to type
+let netrc: ReturnType<typeof netrcEntry> = null;
+try {
+  const text = readNetrc();
+  netrc = text ? netrcEntry(text, opt.host, opt.user) : null;
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}
+if (netrc) console.log(`Password from ~/.netrc (machine ${netrc.machine ?? "default"}).`);
 if (opt.protocol === "ftp") {
-  const password = process.env.LEARNING_FTP_PASSWORD || (await askHidden(`FTP password for ${opt.user}@${opt.host}: `));
+  const password = netrc?.password || process.env.LEARNING_FTP_PASSWORD || (await askHidden(`FTP password for ${opt.user}@${opt.host}: `));
   const r = spawnSync("curl", ["-K", "-"], { input: curlConfig(todo, { ...opt, password }) + "fail-early\n", stdio: ["pipe", "inherit", "inherit"] });
   if (r.status !== 0) {
     console.error(`curl failed (exit ${r.status}).${opt.tls ? " If the server does not support TLS (OVH does not), use --protocol sftp rather than --no-tls, which sends the password in clear." : ""}`);
@@ -111,13 +125,20 @@ if (opt.protocol === "ftp") {
 } else {
   // batch commands on stdin (`-b -`): sftp stops at the first failed upload and exits
   // with an error, so that the manifest only records what is online; BatchMode=no
-  // lets ssh ask the password on the terminal
-  const r = spawnSync("sftp", ["-o", "BatchMode=no", "-o", "ConnectTimeout=20", "-b", "-", `${opt.user}@${opt.host}`], {
+  // lets ssh ask the password: from ~/.netrc through scripts/netrc-askpass.ts when
+  // it has one (a single try), else on the terminal
+  const ssh = netrc
+    ? askpassSettings(path.join(root, "scripts", "netrc-askpass.ts"), opt.host, opt.user)
+    : { env: process.env, args: [] as string[] };
+  const r = spawnSync("sftp", ["-o", "BatchMode=no", ...ssh.args, "-o", "ConnectTimeout=20", "-b", "-", `${opt.user}@${opt.host}`], {
     input: sftpBatch(todo, opt),
+    env: ssh.env as NodeJS.ProcessEnv,
     stdio: ["pipe", "inherit", "inherit"],
   });
   if (r.status !== 0) {
-    console.error(`sftp failed (exit ${r.status}); the manifest is unchanged, so the next deployment uploads these files again.`);
+    console.error(
+      `sftp failed (exit ${r.status}); the manifest is unchanged, so the next deployment uploads these files again.${netrc ? " Check the password of ~/.netrc." : ""}`,
+    );
     process.exit(1);
   }
 }
@@ -130,7 +151,7 @@ function askHidden(prompt: string): Promise<string> {
   return new Promise((resolve) => {
     const { stdin, stdout } = process;
     if (!stdin.isTTY) {
-      console.error("No terminal to ask the password: set LEARNING_FTP_PASSWORD.");
+      console.error("No terminal to ask the password: put it in ~/.netrc, or set LEARNING_FTP_PASSWORD.");
       process.exit(1);
     }
     stdout.write(prompt);
