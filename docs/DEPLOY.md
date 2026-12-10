@@ -40,6 +40,14 @@ change on the server, for instance). Nothing is ever deleted on the server:
 files of older builds stay there, unused. A failed upload stops the transfer and
 leaves the manifest unchanged.
 
+Every page contains the build id, a hash of the code (`src/`,
+`package-lock.json`, `next.config.ts`; `codeHash` in `src/lib/deploy.ts`) that
+does not depend on the folder, the content or the time. A change of content
+therefore uploads only the pages it affects (about 60 files for an edit of one
+lesson, out of some 2,300), while any change of code uploads the whole site again
+(about 1.2 GB). Next.js does not always write the data of a page in the same
+order, so a few unrelated lessons are sent again at each build.
+
 Settings are read from `cache/deploy.json` (git-ignored):
 
 ```json

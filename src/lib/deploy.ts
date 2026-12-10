@@ -136,6 +136,25 @@ export function buildFingerprint(root: string, inputs: string[] = BUILD_INPUTS):
 }
 
 /**
+ * The build id of the static site, written into every page: a hash of the code
+ * only (src/, package-lock.json, next.config.ts), not of the content or the time,
+ * so that the pages of unchanged lessons stay identical from one build to the
+ * next and the deployment only uploads what changed. Paths are hashed relative to
+ * `root`, so that a build of the same code in another folder (a clean copy of a
+ * commit, say) gives the same id.
+ */
+export function codeHash(root: string, inputs: string[] = ["src", "package-lock.json", "next.config.ts"]): string {
+  const h = crypto.createHash("sha256");
+  const walk = (rel: string) => {
+    const abs = path.join(root, rel);
+    if (!fs.statSync(abs).isDirectory()) h.update(`${rel}\0`).update(fs.readFileSync(abs));
+    else for (const f of fs.readdirSync(abs).sort()) if (!SKIPPED.has(f)) walk(`${rel}/${f}`);
+  };
+  for (const r of inputs) walk(r);
+  return h.digest("hex").slice(0, 20);
+}
+
+/**
  * Whether out/ is a complete build of the current inputs: it has every required file
  * and the fingerprint recorded by its build equals `fingerprint`.
  */

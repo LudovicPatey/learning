@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { BUILD_STAMP, REQUIRED, buildFingerprint, buildIsCurrent, changedFiles, curlConfig, deployFiles, remotePath, sftpBatch, updatedManifest } from "@/lib/deploy";
+import { BUILD_STAMP, REQUIRED, buildFingerprint, codeHash, buildIsCurrent, changedFiles, curlConfig, deployFiles, remotePath, sftpBatch, updatedManifest } from "@/lib/deploy";
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -121,5 +121,28 @@ describe("buildFingerprint and buildIsCurrent", () => {
   it("does not upload the stamp", () => {
     const out = makeOut({ [BUILD_STAMP]: "abc" });
     expect(deployFiles(out).map((f) => f.remote)).not.toContain(BUILD_STAMP);
+  });
+
+  it("derives the build id from the code, not from the folder it is built in", () => {
+    const make = () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "code-"));
+      fs.mkdirSync(path.join(dir, "src/lib"), { recursive: true });
+      fs.writeFileSync(path.join(dir, "src/lib/a.ts"), "export const a = 1;\n");
+      fs.writeFileSync(path.join(dir, "package-lock.json"), "{}\n");
+      fs.writeFileSync(path.join(dir, "next.config.ts"), "export default {};\n");
+      return dir;
+    };
+    const [one, two] = [make(), make()];
+    try {
+      expect(codeHash(one)).toBe(codeHash(two));
+      expect(codeHash(one)).toMatch(/^[0-9a-f]{20}$/);
+      fs.writeFileSync(path.join(two, ".DS_Store"), "x");
+      fs.writeFileSync(path.join(two, "src/.DS_Store"), "x");
+      expect(codeHash(two)).toBe(codeHash(one));
+      fs.writeFileSync(path.join(two, "src/lib/a.ts"), "export const a = 2;\n");
+      expect(codeHash(two)).not.toBe(codeHash(one));
+    } finally {
+      for (const d of [one, two]) fs.rmSync(d, { recursive: true, force: true });
+    }
   });
 });
