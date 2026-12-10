@@ -160,15 +160,18 @@
       role: main
       note: "Fragments, partial truth definitions and independence."
 - id: ramsey-analysis
-  title: Ramsey theory and analysis
+  title: Ramsey methods in analysis
   kind: secondary
   area: ramsey
   description: >
-    Partition theorems through the algebra of the Stone–Čech compactification:
-    idempotent ultrafilters and Hindman's theorem, topological dynamics and van der
-    Waerden's theorem, Gowers' FINₖ theorem and the oscillation stability of c₀;
-    with the strength of these theorems in reverse mathematics.
-  courses: [ultrafilters, hindman-theorem, topological-dynamics, gowers-theorem]
+    Ramsey theory as a tool in analysis, and analysis as a tool in Ramsey theory:
+    ultrafilters and the algebra of the Stone–Čech compactification, idempotent
+    ultrafilters and Hindman's theorem, the Galvin–Prikry theorem and its
+    applications to sequences in Banach spaces (spreading models, Rosenthal's ℓ₁
+    theorem), topological dynamics and van der Waerden's theorem, Gowers' FINₖ
+    theorem and the oscillation stability of c₀; with the strength of these
+    theorems in reverse mathematics.
+  courses: [ultrafilters, hindman-theorem, infinite-ramsey-banach, topological-dynamics, gowers-theorem]
   credits:
     - source: hindman-strauss-2012
       role: main

@@ -1,0 +1,41 @@
+title: Infinite-dimensional Ramsey theory and Banach spaces
+area: ramsey
+level: Advanced
+order: 5
+prerequisites: [ramsey-theorem, transfinite-recursion]
+summary: The Ramsey property of open sets of infinite sets, and its first applications to sequences in Banach spaces.
+description: >
+  The Galvin–Prikry theorem for open sets of infinite subsets of the natural
+  numbers, proved by combinatorial forcing, and its strength in reverse mathematics;
+  spreading models of bounded sequences (Brunel–Sucheston), obtained from Ramsey's
+  theorem by diagonalization; and Rosenthal's ℓ₁ theorem, derived from the Ramsey
+  property of a closed set.
+objectives:
+  - Prove the Ramsey property of open sets by accepting and rejecting finite sets
+  - State the strength of the open, clopen and Borel Ramsey theorems over RCA₀
+  - Build spreading models with Ramsey's theorem and a diagonal argument
+  - Show that spreading models of weakly null sequences are unconditional norms
+  - Prove Rosenthal's dichotomy for pairs of sets and deduce the ℓ₁ theorem
+lessons: [galvin-prikry, spreading-models, rosenthal-l1]
+credits:
+  - source: todorcevic-2010
+    role: main
+    note: "Section 1.3: combinatorial forcing, the Nash-Williams theorem and Galvin's lemma; Section 1.4: the Ellentuck theorem."
+  - source: simpson-2009
+    role: main
+    note: "Sections V.9, VI.6 and VI.7: the strength of the open, clopen, Δ⁰₂ and Borel Ramsey theorems."
+  - source: farahat-1974
+    role: main
+    note: "The proof of Rosenthal's lemma on pairs of sets from the Ramsey property of a closed set, and the diagonal argument over rational pairs."
+  - source: rosenthal-1974
+    role: consulted
+    note: "The ℓ₁ theorem and the dichotomy for sequences of pairs of sets."
+  - source: brunel-sucheston-1974
+    role: consulted
+    note: "Spreading models."
+  - source: galvin-prikry-1973
+    role: consulted
+    note: "The Ramsey property of Borel sets and the notions of acceptance and rejection."
+  - source: argyros-todorcevic-2005
+    role: consulted
+    note: "Ramsey methods in Banach spaces; Tsirelson-type spaces and spreading models."

@@ -886,3 +886,122 @@ ladder construction with subsymmetric ultrafilters, and adds bookkeeping, not id
 `big-five/aca0` and `ramsey-theorem/triples`; the enveloping semigroup lesson surveys the
 strength of the Auslander–Ellis theorem. Exercises link back to `big-five` and
 `ramsey-theorem`.
+
+### Revision proposal (2026-12-10): Ramsey methods in analysis
+
+**Request.** The author asked to refocus the track. It is not a track on Ramsey theory but
+on the **connections between Ramsey theory and analysis, in both directions**: Ramsey theorems
+as tools to prove theorems of analysis, and analysis (topology, dynamics, measure, ergodic
+theory, concentration of measure) as a tool to prove Ramsey theorems.
+
+**Survey of the literature (2026-12-10).** Three surveys of the current literature were made,
+on Ramsey methods in Banach spaces, analysis as a tool for Ramsey theory, and the
+Kechris–Pestov–Todorcevic correspondence. References were checked on publisher, arXiv or
+repository pages; those marked [unverified] must be checked before use. Measured against
+these, the first version of the track has two gaps.
+- **Ramsey → analysis.** Only one result of analysis is proved with Ramsey theory: oscillation
+  stability of c₀. The standard applications are missing:
+  - Rosenthal's ℓ₁ theorem via Galvin–Prikry or Nash-Williams;
+  - Brunel–Sucheston spreading models via Ramsey's theorem;
+  - Elton's theorem and the Maurey–Rosenthal counterexample;
+  - Krivine's theorem, Tsirelson's space and distortion;
+  - Gowers' dichotomy and his block Ramsey theorem;
+  - Rosenthal compacta (Bourgain–Fremlin–Talagrand, Todorcevic);
+  - extreme amenability of automorphism groups (Kechris–Pestov–Todorcevic).
+- **Analysis → Ramsey.** The track has the topological-dynamics direction, through βℕ.
+  Missing are the measure-theoretic direction, Fourier analysis, and concentration of measure:
+  - the Furstenberg correspondence, multiple recurrence and Roth's theorem;
+  - Fourier analysis and Gowers norms;
+  - concentration of measure: Gromov–Milman, extreme amenability of U(ℓ₂), and Milman's
+    proof of Dvoretzky's theorem as an analytic Ramsey theorem;
+  - nonstandard methods: Jin's sumset theorem.
+
+  The current frontier sits in this direction: Moreira 2017; the proof of Erdős's B + C
+  conjecture by Moreira–Richter–Robertson (2019) and Kra–Moreira–Richter–Robertson, including
+  a short proof (arXiv:2603.27258, 2026); and Bice–de Rancourt–Hubička–Konečný 2025 on
+  oscillation stability through the Carlson–Simpson theorem.
+- **Logic.** The reverse mathematics of the combinatorial tools is established:
+  - clopen and open Ramsey and ATR₀;
+  - Galvin–Prikry (Tanaka 1989; Solovay 1978);
+  - Hindman (Blass–Hirst–Simpson);
+  - Carlson–Simpson and dual Ramsey (Anglès d'Auriac–Liu–Mignoty–Patey, arXiv:2207.12828;
+    Liu–Patey, arXiv:2606.12962);
+  - Gowers' FINₖ theorem, which is not provable in ACA₀ (Kreuzer, arXiv:1510.01838).
+
+  The analysis side is mostly unexplored. The mean and pointwise ergodic theorems are
+  equivalent to ACA₀ (Avigad–Simic 2006; Simic 2007), and there is a metastability analysis of
+  ergodic averages and of the Furstenberg–Zimmer tower (Avigad–Gerhardy–Towsner 2010;
+  Avigad–Towsner 2010). No analysis was found of Rosenthal's ℓ₁ theorem, spreading models,
+  Elton's theorem, Bourgain–Fremlin–Talagrand, Gowers' dichotomy, extreme amenability or
+  oscillation stability. This is open territory for the readers of the site, and the courses
+  should say so.
+
+**Proposed structure.** Two strands share the first two courses: Ramsey → analysis, and
+analysis → Ramsey.
+1. `ultrafilters`: kept. Limits along ultrafilters are the common tool of both directions.
+2. `hindman-theorem`: kept, with its reverse mathematics lesson.
+3. **New, `infinite-ramsey-banach`: Infinite-dimensional Ramsey theory and Banach spaces.**
+   - Nash-Williams and Galvin–Prikry by combinatorial forcing (accept/reject), with their
+     strength: ATR₀ and open determinacy (links to `transfinite-recursion`), Solovay's
+     effective version, and Tanaka.
+   - Brunel–Sucheston spreading models via Ramsey's theorem (links to `ramsey-theorem`).
+   - Rosenthal's ℓ₁ theorem.
+   - Elton's theorem and the Maurey–Rosenthal example, stated.
+
+   Five to six lessons. Its prerequisites are `ramsey-theorem` and basic functional analysis;
+   it does not depend on ultrafilters.
+4. `gowers-theorem`: kept, and extended with a lesson on distortion: James's theorem, then
+   Tsirelson's space, Krivine's theorem and Odell–Schlumprecht stated. The lesson contrasts
+   c₀ with ℓ₂ and ℓ₁.
+5. **New, specialized course after 4, `gowers-dichotomy`.** Gowers' block Ramsey theorem through
+   games, the unconditional/HI dichotomy, the homogeneous space problem
+   (Komorowski–Tomczak-Jaegermann stated), and Rosendal's asymptotic games. Four lessons.
+6. `topological-dynamics`: kept. Add the Furstenberg–Weiss metric proof of multiple Birkhoff
+   recurrence next to the idempotent proof, and topological polynomial van der Waerden
+   (Bergelson–Leibman) with PET induction on a simple case.
+7. **New, `ergodic-ramsey`: Ergodic theory and density theorems.**
+   - The Furstenberg correspondence principle.
+   - The mean ergodic theorem, with its equivalence to ACA₀.
+   - Roth's theorem by ergodic theory: the Kronecker factor and weak mixing.
+   - Roth's theorem by Fourier analysis, for contrast.
+   - Szemerédi, IP Szemerédi and density Hales–Jewett stated.
+   - Metastability of ergodic averages, as the logic lesson.
+
+   Five to six lessons. Its prerequisites are measure theory and Hilbert spaces.
+8. **New, `extreme-amenability`: Ramsey classes and dynamics of Polish groups.**
+   - Fraïssé limits (link to `computable-structures`).
+   - Extreme amenability and the Kechris–Pestov–Todorcevic correspondence.
+   - Pestov's theorem for Aut(ℚ, <).
+   - The universal minimal flow of S_∞ (Glasner–Weiss).
+   - Concentration of measure and the extreme amenability of U(ℓ₂) (Gromov–Milman).
+   - Dvoretzky's theorem as a Ramsey phenomenon.
+   - Approximate Ramsey for metric structures (Melleray–Tsankov; the Gurarij space,
+     Bartošová–Lopez-Abad–Lupini–Mbombo) and oscillation stability of the Urysohn sphere
+     (Nguyen Van Thé–Sauer), both stated.
+
+   Five to six lessons. Its prerequisites are `topological-dynamics` and basic measure theory.
+   Melleray's lecture notes (arXiv:2602.23799) and Pestov's monograph (AMS University Lecture
+   Series 40, 2006) are the models.
+
+The core of the track would be 1, 2, 3, 4, 6, 7 and 8. Course 5 would be specialized, and so
+would two possible capstones: a course on dynamical methods at the frontier (Moreira; the
+B + C theorem) and one on Rosenthal compacta (Bourgain–Fremlin–Talagrand,
+Argyros–Dodos–Kanellopoulos). The title of the track would become "Ramsey methods in
+analysis".
+
+**Purely combinatorial topics: specialized courses, outside the track** (decision of the
+author, 2026-12-10). The structure of K(βℕ) and the central sets theorem, Rado's theorem and
+image partition regularity, Hales–Jewett and Carlson (with their reverse mathematics:
+Bompard–Liu–Patey, arXiv:2208.03152; Anglès d'Auriac–Liu–Mignoty–Patey, arXiv:2207.12828),
+Milliken–Taylor, big Ramsey degrees, and the Nešetřil–Rödl theorem beyond what extreme
+amenability needs. They may be written as specialized courses, listed in the catalogue only;
+they are not part of the track.
+
+**Status (2026-12-10).** The author asked to write course 3 first ("Banach spaces first").
+`infinite-ramsey-banach` is written with three lessons: the Galvin–Prikry theorem by
+combinatorial forcing, with its strength (ATR₀, Π¹₁-CA₀, Π¹₁-TR₀ after Simpson and Tanaka);
+spreading models (Brunel–Sucheston); and Rosenthal's ℓ₁ theorem by Farahat's proof from the
+Ramsey property of a closed set. Elton's theorem and the Maurey–Rosenthal example are
+deferred, as is the effective version of Solovay (see the course log). The course is added to
+the track after `hindman-theorem`, and the track is renamed "Ramsey methods in analysis". The
+other new courses (5, 7, 8) and the extensions of 4 and 6 remain proposals.

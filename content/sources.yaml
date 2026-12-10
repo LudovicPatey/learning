@@ -247,3 +247,19 @@
   short: "Odell–Schlumprecht 1994"
   kind: article
   citation: "E. Odell and T. Schlumprecht, *The distortion problem*, Acta Mathematica 173 (1994), 259–281."
+- id: galvin-prikry-1973
+  short: "Galvin–Prikry 1973"
+  kind: article
+  citation: "F. Galvin and K. Prikry, *Borel sets and Ramsey's theorem*, Journal of Symbolic Logic 38 (1973), 193–198."
+- id: rosenthal-1974
+  short: "Rosenthal 1974"
+  kind: article
+  citation: "H. P. Rosenthal, *A characterization of Banach spaces containing ℓ₁*, Proceedings of the National Academy of Sciences of the USA 71 (1974), 2411–2413."
+- id: farahat-1974
+  short: "Farahat 1974"
+  kind: lecture-notes
+  citation: "J. Farahat, *Espaces de Banach contenant ℓ¹, d'après H. P. Rosenthal*, Séminaire Maurey–Schwartz 1973–1974, exposé 26, École Polytechnique, 1974."
+- id: brunel-sucheston-1974
+  short: "Brunel–Sucheston 1974"
+  kind: article
+  citation: "A. Brunel and L. Sucheston, *On B-convex Banach spaces*, Mathematical Systems Theory 7 (1974), 294–299."
