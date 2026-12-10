@@ -1,0 +1,22 @@
+# Credits of the exercises of this course (see src/lib/credits.ts).
+# Each entry names the published work an exercise comes from; relation is one of
+# from (an exercise of the work), adapted (adapted from an exercise or a proof),
+# result (proves a result of the work) or related (close to an exercise or result).
+# Exercises that are not listed were written for this course.
+
+ex-idempotent-product-group:
+  source: todorcevic-2010
+  relation: adapted
+  where: "Example 2.1.2 (part 2)"
+ex-star-lemma:
+  source: hindman-strauss-2012
+  relation: result
+  where: "Lemma 4.14"
+ex-exact-sums-ramsey:
+  source: dzhafarov-mummert-2022
+  relation: related
+  where: "Section 9.9.3"
+ex-hindman-jump-relativized:
+  source: blass-hirst-simpson-1987
+  relation: result
+  where: "the lower bound for Hindman's theorem, relativized"

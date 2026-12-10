@@ -1,0 +1,30 @@
+title: Gowers' FINₖ theorem
+area: ramsey
+level: Advanced
+order: 4
+prerequisites: [hindman-theorem]
+summary: Gowers' theorem on FINₖ through a ladder of idempotent ultrafilters, and the oscillation stability of c₀.
+description: >
+  The sets FINₖ and the tetris operation; the semigroup of cofinite ultrafilters
+  on FINₖ and the tetris operation on it; a ladder of idempotents built with the
+  Ellis–Numakura lemma and Gowers' theorem; and the application that motivated
+  it, the oscillation stability of Lipschitz functions on the sphere of c₀.
+objectives:
+  - Work with FINₖ, block sequences, combinatorial subspaces and the tetris operation
+  - Extend the tetris operation to cofinite ultrafilters and show it is a continuous homomorphism
+  - Build a ladder of idempotents and prove Gowers' theorem from it
+  - Discretize the positive sphere of c₀ and deduce oscillation stability from Gowers' theorem
+lessons: [fin-k, gowers-proof, oscillation-stability]
+credits:
+  - source: todorcevic-2010
+    role: main
+    note: "Sections 2.3 and 2.4: the semigroup γFINₖ, the ladder of idempotents, Gowers' theorem and its application to c₀."
+  - source: gowers-1992
+    role: main
+    note: "The theorem and its application to Lipschitz functions on c₀."
+  - source: argyros-todorcevic-2005
+    role: consulted
+    note: "Part B: Ramsey methods in Banach spaces."
+  - source: odell-schlumprecht-1994
+    role: consulted
+    note: "The distortion of ℓ₂ and the comparison with ℓ₁."

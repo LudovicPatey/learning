@@ -22,3 +22,7 @@
   title: Computable structure theory
   description: The complexity of countable mathematical structures, their presentations, relations and isomorphisms.
   color: "#7c3aed"
+- id: ramsey
+  title: Ramsey theory and analysis
+  description: Partition theorems proved with idempotent ultrafilters and topological dynamics, and their uses in analysis.
+  color: "#0284c7"

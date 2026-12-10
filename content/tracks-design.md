@@ -804,3 +804,85 @@ structures) is planned, to be designed with the computable structure theory trac
 lists as open: rigidity of the enumeration degrees, definability of the skip and of the
 cototal degrees, decidability of the ∀∃-theory, existence of strong minimal pairs, the
 biinterpretability conjecture for the local structure.
+
+## Ramsey theory and analysis
+
+**Added on 2026-12-10** at the author's request. A **secondary** track. Its subject,
+partition theorems proved with idempotent ultrafilters and topological dynamics, and their
+use in Banach space theory, is a specialization outside the computability core: it is not
+needed by the primary tracks, and its methods (compact semigroups, βℕ, minimal flows) are
+set-theoretic and topological rather than effective. It is long enough (four courses) to
+need its own dependency graph, and it is research-oriented: it ends with Gowers' theorem,
+the starting point of the theory of Ramsey spaces of block sequences. It is linked to
+reverse mathematics: the strength of Hindman's theorem is one of the main open problems of
+the field, and the strength of the Auslander–Ellis theorem is tied to it.
+
+**Objective.** After the track, a student can use idempotent ultrafilters as a proof
+technique: prove Hindman's theorem, van der Waerden's theorem and Gowers' FIN_k theorem
+with them, read Todorcevic's *Introduction to Ramsey Spaces* (Chapter 2, and Section 5.2 on block sequences) and the
+dynamical chapters of Hindman–Strauss, and understand why these proofs give no information
+in reverse mathematics, and what is known there.
+
+**Techniques.**
+- limits along ultrafilters and the quantifier "for almost all";
+- the Stone–Čech compactification as a compact right topological semigroup;
+- the Ellis–Numakura lemma (an idempotent in every compact right topological semigroup),
+  minimal left ideals and minimal idempotents;
+- the Galvin–Glazer construction of a sequence from an idempotent, and its variant with
+  the operation A ↦ A*;
+- actions of βℕ on compact dynamical systems, the enveloping semigroup;
+- product semigroups and minimal idempotents in them (van der Waerden);
+- ladders of idempotents linked by a homomorphism (Gowers);
+- discretization of a sphere by a finite net and transfer of a Ramsey statement to
+  oscillation stability;
+- in the reverse-mathematical lesson: coding the halting set into a coloring.
+
+**Literature compared.**
+- Hindman and Strauss, *Algebra in the Stone–Čech Compactification* (2nd ed., 2012): the
+  reference for βS; Chapters 1–5 (semigroups, βS, finite sums), 14 (van der Waerden), 19
+  (dynamics). Encyclopedic; the track takes the conventions (right topological, the
+  quantifier formulation of the product) and a selection of results.
+- Todorcevic, *Introduction to Ramsey Spaces* (2010), Chapter 2: the shortest path from the
+  Ellis–Numakura lemma to Gowers' theorem and its application to c₀; the backbone of the
+  courses `hindman-theorem` and `gowers-theorem`.
+- Furstenberg, *Recurrence in Ergodic Theory and Combinatorial Number Theory* (1981): the
+  dynamical proofs (Birkhoff recurrence, van der Waerden through multiple recurrence,
+  Hindman through the Auslander–Ellis theorem); the course `topological-dynamics` replaces
+  its metric arguments by the βℕ action, as in Bergelson–Hindman (1990).
+- Argyros and Todorcevic, *Ramsey Methods in Analysis* (2005), Part B: Ramsey methods in
+  Banach spaces; consulted for the c₀ lesson.
+- Dzhafarov and Mummert, *Reverse Mathematics* (2022), Sections 9.9 and 10.6, Hirschfeldt,
+  *Slicing the Truth* (2014), Section 10.3: the reverse mathematics of Hindman's theorem and
+  of topological dynamics.
+
+**Decision (2026-12-10).** Four courses, each depending on the previous one except the
+last two, which both depend on `hindman-theorem`:
+1. `ultrafilters`: ultrafilters and limits (with an ultrafilter proof of Ramsey's
+   theorem), βS and its semigroup operation. Placed first because every later proof uses
+   the quantifier calculus and the continuity of right translations.
+2. `hindman-theorem`: the Ellis–Numakura lemma and minimal idempotents, Hindman's theorem
+   by Galvin–Glazer, apart sequences and finite unions, and the strength of Hindman's
+   theorem (lower bound ACA₀ with proof, upper bound ACA₀⁺, open problem, bounded
+   versions). The reverse mathematics lesson builds on `big-five` and `ramsey-theorem`.
+3. `topological-dynamics`: recurrence through βℕ, the Ellis semigroup and the
+   Auslander–Ellis theorem, van der Waerden's theorem from a minimal idempotent, central
+   sets (stated). The Ellis semigroup is requested explicitly; it is also the bridge
+   between the algebra of βℕ and dynamics.
+4. `gowers-theorem`: FIN_k and the tetris operation, the semigroup γFIN_k, the ladder of
+   idempotents and Gowers' theorem, and oscillation stability of c₀ (positive sphere
+   proved; whole sphere through FIN_{±k} stated).
+
+**Excluded.** The Hales–Jewett theorem and Carlson's theorem (a natural further course,
+on words and variable words, Todorcevic Section 2.5 and Theorem 5.41); topological Ramsey
+spaces, the Ellentuck theorem and the abstract Ramsey theorem (Todorcevic, Chapters 4–5);
+Gowers' dichotomy and its consequences in Banach spaces (a different technique, Gowers
+games); Szemerédi's theorem and ergodic theory (measure-theoretic, far from the track);
+the Milliken–Taylor theorem (stated only); the full algebraic structure of βℕ (the
+smallest ideal, its structure group, the Rudin–Keisler order). The FIN_{±k} theorem and
+the theorem for the whole sphere of c₀ are stated without proof: the proof repeats the
+ladder construction with subsymmetric ultrafilters, and adds bookkeeping, not ideas.
+
+**Links with other tracks.** `hindman-theorem/hindman-strength` depends on
+`big-five/aca0` and `ramsey-theorem/triples`; the enveloping semigroup lesson surveys the
+strength of the Auslander–Ellis theorem. Exercises link back to `big-five` and
+`ramsey-theorem`.

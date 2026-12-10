@@ -1,0 +1,35 @@
+title: Hindman's theorem
+area: ramsey
+level: Advanced
+order: 2
+prerequisites: [ultrafilters, big-five]
+summary: Idempotents in compact semigroups, the Galvin–Glazer proof of Hindman's theorem, and its strength in reverse mathematics.
+description: >
+  Compact right topological semigroups, the Ellis–Numakura lemma and minimal
+  idempotents; Hindman's finite sums theorem through idempotent ultrafilters,
+  apart sequences and the finite unions theorem; and the strength of Hindman's
+  theorem: every solution of a computable coloring may compute the halting set,
+  so the theorem implies ACA₀, while the best upper bound is ACA₀⁺.
+objectives:
+  - Prove the Ellis–Numakura lemma and the existence of minimal idempotents below a given idempotent
+  - Prove Hindman's theorem from an idempotent ultrafilter
+  - Pass between finite sums, apart sequences and finite unions
+  - Code the halting set into the solutions of a computable coloring
+  - Explain why the ultrafilter proof gives no good upper bound, and state the known bounds
+lessons: [idempotents, finite-sums, hindman-strength]
+credits:
+  - source: hindman-strauss-2012
+    role: main
+    note: "Chapters 1, 2 and 5: semigroups, idempotents and the finite sums theorem."
+  - source: todorcevic-2010
+    role: main
+    note: "Section 2.1 (Ellis–Numakura lemma, minimal idempotents) and Section 2.2 (Galvin–Glazer proof)."
+  - source: dzhafarov-mummert-2022
+    role: consulted
+    note: "Section 9.9: the lower bound, apart sequences and bounded versions."
+  - source: blass-hirst-simpson-1987
+    role: consulted
+    note: "The lower bound ACA₀ and the upper bound ACA₀⁺."
+  - source: hirschfeldt-2014
+    role: consulted
+    note: "Section 10.3: the open question of the strength of Hindman's theorem."

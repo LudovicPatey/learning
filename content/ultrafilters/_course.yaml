@@ -1,0 +1,25 @@
+title: Ultrafilters and the Stone–Čech compactification
+area: ramsey
+level: Advanced
+order: 1
+prerequisites: []
+summary: Ultrafilters, limits along ultrafilters, the space βℕ and its semigroup structure.
+description: >
+  Filters and ultrafilters on a set, the ultrafilter quantifier and limits along
+  an ultrafilter, with an ultrafilter proof of Ramsey's theorem; the space βS of
+  ultrafilters as the Stone–Čech compactification of a discrete set, and the
+  extension of the operation of a semigroup to βS, which makes it a compact right
+  topological semigroup.
+objectives:
+  - Manipulate ultrafilters through the quantifier "for almost all"
+  - Use limits along an ultrafilter and prove Ramsey's theorem with them
+  - Prove that βS is compact Hausdorff and has the universal property of the Stone–Čech compactification
+  - Extend a semigroup operation to βS and show that right translations are continuous
+lessons: [ultrafilters-and-limits, stone-cech]
+credits:
+  - source: hindman-strauss-2012
+    role: main
+    note: "Chapters 3 and 4: the construction of βS and of its operation, with the same conventions."
+  - source: todorcevic-2010
+    role: consulted
+    note: "Section 2.2: cofinite ultrafilters and the quantifier notation."

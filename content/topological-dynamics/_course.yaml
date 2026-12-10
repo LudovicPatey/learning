@@ -1,0 +1,33 @@
+title: Topological dynamics and the Ellis semigroup
+area: ramsey
+level: Advanced
+order: 3
+prerequisites: [hindman-theorem]
+summary: Actions of βℕ on dynamical systems, recurrence, the enveloping semigroup, and van der Waerden's theorem.
+description: >
+  Dynamical systems and their minimal subsystems; the action of βℕ on a compact
+  system, recurrent and uniformly recurrent points through idempotents and
+  minimal idempotents; the Ellis enveloping semigroup, the Auslander–Ellis theorem
+  and distal systems; van der Waerden's theorem and multiple recurrence through
+  minimal idempotents, and central sets. The strength of these statements in
+  reverse mathematics is surveyed.
+objectives:
+  - Describe recurrence of points through the action of idempotent ultrafilters
+  - Prove Birkhoff's recurrence theorem and the characterization of uniformly recurrent points
+  - Define the enveloping semigroup and prove the Auslander–Ellis theorem
+  - Prove van der Waerden's theorem from a minimal idempotent
+  - State the reverse-mathematical strength of the Auslander–Ellis theorem
+lessons: [flows-and-recurrence, enveloping-semigroup, van-der-waerden]
+credits:
+  - source: hindman-strauss-2012
+    role: main
+    note: "Chapters 14 and 19: van der Waerden's theorem and topological dynamics through βℕ."
+  - source: furstenberg-1981
+    role: main
+    note: "Chapters 1, 2 and 8: recurrence, multiple recurrence and the dynamical proofs."
+  - source: bergelson-hindman-1990
+    role: consulted
+    note: "The proof of van der Waerden's theorem with a minimal idempotent."
+  - source: dzhafarov-mummert-2022
+    role: consulted
+    note: "Section 10.6: the Auslander–Ellis theorem in reverse mathematics."

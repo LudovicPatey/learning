@@ -159,3 +159,29 @@
     - source: hajek-pudlak-1993
       role: main
       note: "Fragments, partial truth definitions and independence."
+- id: ramsey-analysis
+  title: Ramsey theory and analysis
+  kind: secondary
+  area: ramsey
+  description: >
+    Partition theorems through the algebra of the Stone–Čech compactification:
+    idempotent ultrafilters and Hindman's theorem, topological dynamics and van der
+    Waerden's theorem, Gowers' FINₖ theorem and the oscillation stability of c₀;
+    with the strength of these theorems in reverse mathematics.
+  courses: [ultrafilters, hindman-theorem, topological-dynamics, gowers-theorem]
+  credits:
+    - source: hindman-strauss-2012
+      role: main
+      note: "The algebra of βS, idempotents, the finite sums theorem and the dynamical applications."
+    - source: todorcevic-2010
+      role: main
+      note: "Chapter 2: semigroup colorings, from the Ellis–Numakura lemma to Gowers' theorem."
+    - source: furstenberg-1981
+      role: consulted
+      note: "Recurrence and the dynamical proofs of partition theorems."
+    - source: argyros-todorcevic-2005
+      role: consulted
+      note: "Part B: Ramsey methods in Banach spaces."
+    - source: dzhafarov-mummert-2022
+      role: consulted
+      note: "Sections 9.9 and 10.6: Hindman's theorem and topological dynamics in reverse mathematics."

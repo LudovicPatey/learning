@@ -214,3 +214,36 @@
   short: "Fokina–Kötzing–San Mauro 2019"
   kind: article
   citation: "E. Fokina, T. Kötzing and L. San Mauro, *Limit learning equivalence structures*, Proceedings of ALT 2019, PMLR 98 (2019), 383–403."
+# ---------------------------------------------------------------- Ramsey theory and analysis
+- id: hindman-strauss-2012
+  short: "Hindman–Strauss 2012"
+  kind: book
+  citation: "N. Hindman and D. Strauss, *Algebra in the Stone–Čech Compactification: Theory and Applications*, second edition, de Gruyter Textbook, de Gruyter, 2012."
+- id: todorcevic-2010
+  short: "Todorcevic 2010"
+  kind: book
+  citation: "S. Todorcevic, *Introduction to Ramsey Spaces*, Annals of Mathematics Studies 174, Princeton University Press, 2010."
+- id: argyros-todorcevic-2005
+  short: "Argyros–Todorcevic 2005"
+  kind: book
+  citation: "S. A. Argyros and S. Todorcevic, *Ramsey Methods in Analysis*, Advanced Courses in Mathematics CRM Barcelona, Birkhäuser, 2005."
+- id: furstenberg-1981
+  short: "Furstenberg 1981"
+  kind: book
+  citation: "H. Furstenberg, *Recurrence in Ergodic Theory and Combinatorial Number Theory*, Princeton University Press, 1981."
+- id: gowers-1992
+  short: "Gowers 1992"
+  kind: article
+  citation: "W. T. Gowers, *Lipschitz functions on classical spaces*, European Journal of Combinatorics 13 (1992), 141–151."
+- id: blass-hirst-simpson-1987
+  short: "Blass–Hirst–Simpson 1987"
+  kind: article
+  citation: "A. R. Blass, J. L. Hirst and S. G. Simpson, *Logical analysis of some theorems of combinatorics and topological dynamics*, in *Logic and Combinatorics*, Contemporary Mathematics 65, American Mathematical Society, 1987, 125–156."
+- id: bergelson-hindman-1990
+  short: "Bergelson–Hindman 1990"
+  kind: article
+  citation: "V. Bergelson and N. Hindman, *Nonmetrizable topological dynamics and Ramsey theory*, Transactions of the American Mathematical Society 320 (1990), 293–320."
+- id: odell-schlumprecht-1994
+  short: "Odell–Schlumprecht 1994"
+  kind: article
+  citation: "E. Odell and T. Schlumprecht, *The distortion problem*, Acta Mathematica 173 (1994), 259–281."
